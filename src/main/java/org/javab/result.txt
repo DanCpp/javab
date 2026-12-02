@@ -1,0 +1,51 @@
+Classfile /home/silex/sys.pro/javab/src/main/java/org/javab/Sample.class
+  Last modified Dec 2, 2026; size 242 bytes
+  SHA-256 checksum 68033fdce185e8cab0763c342e811e2943c70e3d93cdf7fc3b1a17ac8598ca2a
+  Compiled from "Sample.java"
+public class Sample
+  minor version: 0
+  major version: 65
+  flags: (0x0021) ACC_PUBLIC, ACC_SUPER
+  this_class: #7                          // Sample
+  super_class: #2                         // java/lang/Object
+  interfaces: 0, fields: 0, methods: 2, attributes: 1
+Constant pool:
+   #1 = Methodref          #2.#3          // java/lang/Object."<init>":()V
+   #2 = Class              #4             // java/lang/Object
+   #3 = NameAndType        #5:#6          // "<init>":()V
+   #4 = Utf8               java/lang/Object
+   #5 = Utf8               <init>
+   #6 = Utf8               ()V
+   #7 = Class              #8             // Sample
+   #8 = Utf8               Sample
+   #9 = Utf8               Code
+  #10 = Utf8               LineNumberTable
+  #11 = Utf8               sum
+  #12 = Utf8               (II)I
+  #13 = Utf8               SourceFile
+  #14 = Utf8               Sample.java
+{
+  public Sample();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: return
+      LineNumberTable:
+        line 1: 0
+
+  public int sum(int, int);
+    descriptor: (II)I
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=3, args_size=3
+         0: iload_1
+         1: iload_2
+         2: iadd
+         3: ireturn
+      LineNumberTable:
+        line 4: 0
+}
+SourceFile: "Sample.java"
