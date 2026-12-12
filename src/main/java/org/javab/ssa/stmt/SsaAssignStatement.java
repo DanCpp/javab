@@ -15,21 +15,44 @@ public class SsaAssignStatement extends SsaStatement {
         this.value = value;
     }
 
+    public SsaVariable getTarget() {
+        return target;
+    }
+
+    public SsaExpression getValue() {
+        return value;
+    }
+
+    public void setValue(SsaExpression value) {
+        this.value = value;
+    }
+
+    @Override
     public Optional<SsaVariable> getDefinedVariable() {
         return Optional.of(target);
     }
 
     @Override
     public List<SsaVariable> getUsedVariables() {
-        return value.getUsedVariable();
+        return value.getUsedVariables();
     }
 
     @Override
     public void replaceUse(SsaVariable targetVar, SsaExpression replacement) {
-        if (value.sameValueWith(target)) {
+        if (value.sameValueWith(targetVar)) {
             this.value = replacement;
         } else {
             this.value = value.replaceVariable(targetVar, replacement);
         }
+    }
+
+    @Override
+    public boolean hasSideEffects() {
+        return value.hasSideEffects();
+    }
+
+    @Override
+    public String toString() {
+        return target + " = " + value;
     }
 }
