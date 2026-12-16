@@ -41,7 +41,7 @@ public class SsaToAst {
         }
     }
 
-    private void convertBlock(SsaBasicBlock current, SsaBaдsicBlock stopAt, List<AstStatement> out) {
+    private void convertBlock(SsaBasicBlock current, SsaBasicBlock stopAt, List<AstStatement> out) {
         if (current == null || current.equals(stopAt)) {
             return;
         }
