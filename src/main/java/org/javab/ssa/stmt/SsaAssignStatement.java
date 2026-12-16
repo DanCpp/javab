@@ -32,4 +32,9 @@ public class SsaAssignStatement extends SsaStatement {
             this.value = value.replaceVariable(targetVar, replacement);
         }
     }
+
+    @Override
+    public String toString() {
+        return target + " = " + value;
+    }
 }
