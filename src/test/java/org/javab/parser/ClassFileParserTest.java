@@ -21,11 +21,23 @@ import org.junit.jupiter.api.io.TempDir;
 class ClassFileParserTest {
 
     @Test
-    void parsesSampleClassFile() throws IOException {
-        Path sample = Path.of("src/main/java/org/javab/Sample.class");
+    void parsesSampleClassFile(@TempDir Path tempDir) throws IOException {
+        String source = """
+                public class Sample {
+                    public int sum(int a, int b) {
+                        return a + b;
+                    }
+                }
+                """;
+        Path javaFile = Files.writeString(tempDir.resolve("Sample.java"), source);
+        JavaCompiler compiler = ToolProvider.getSystemJavaCompiler();
+        assertNotNull(compiler, "JDK JavaCompiler is required for tests");
+        assertEquals(0, compiler.run(null, null, null, "-g", "-d", tempDir.toString(), javaFile.toString()));
+
+        Path sample = tempDir.resolve("Sample.class");
         ClassHeader header = ClassFileParser.parseHeader(sample);
         assertEquals(0xCAFEBABE, header.magic());
-        assertEquals(65, header.majorVersion());
+        assertEquals(Runtime.version().feature() + 44, header.majorVersion());
 
         ClassFile cf = ClassFileParser.parse(sample);
         assertEquals("Sample", cf.thisClass());

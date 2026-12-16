@@ -32,8 +32,15 @@ import org.junit.jupiter.api.io.TempDir;
 class SsaBuilderTest {
 
     @Test
-    void buildsRawSsaForSampleClass() throws IOException {
-        ClassFile cf = ClassFileParser.parse(Path.of("src/main/java/org/javab/Sample.class"));
+    void buildsRawSsaForSampleClass(@TempDir Path tempDir) throws IOException {
+        String source = """
+                public class Sample {
+                    public int sum(int a, int b) {
+                        return a + b;
+                    }
+                }
+                """;
+        ClassFile cf = compileAndParse(tempDir, "Sample", source);
         MethodInfo sum = cf.findMethod("sum", "(II)I").orElseThrow();
         SsaGraph graph = SsaBuilder.buildMethod(cf, sum);
 
