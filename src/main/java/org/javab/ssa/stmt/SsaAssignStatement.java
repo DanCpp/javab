@@ -34,7 +34,7 @@ public class SsaAssignStatement extends SsaStatement {
 
     @Override
     public void replaceUse(SsaVariable targetVar, SsaExpression replacement) {
-        if (value.sameValueWith(target)) {
+        if (value.sameValueWith(targetVar)) {
             this.value = replacement;
         } else {
             this.value = value.replaceVariable(targetVar, replacement);

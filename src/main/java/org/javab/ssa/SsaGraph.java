@@ -1,14 +1,33 @@
 package org.javab.ssa;
 
 import java.util.*;
+import org.javab.ssa.expr.SsaVariable;
 import org.javab.ssa.stmt.SsaStatement;
 
 public class SsaGraph {
     private SsaBasicBlock entryBlock;
+    private SsaVariable thisVariable;
     private final List<SsaBasicBlock> blocks = new ArrayList<>();
+    private final List<SsaVariable> parameters = new ArrayList<>();
     private int nextBlockId = 0;
 
     public SsaGraph() {
+    }
+
+    public Optional<SsaVariable> getThisVariable() {
+        return Optional.ofNullable(thisVariable);
+    }
+
+    public void setThisVariable(SsaVariable thisVariable) {
+        this.thisVariable = thisVariable;
+    }
+
+    public void addParameter(SsaVariable param) {
+        parameters.add(Objects.requireNonNull(param, "Parameter cannot be null"));
+    }
+
+    public List<SsaVariable> getParameters() {
+        return Collections.unmodifiableList(parameters);
     }
 
     public SsaBasicBlock createBlock() {
