@@ -21,7 +21,7 @@ public class SsaAssignStatement extends SsaStatement {
 
     @Override
     public List<SsaVariable> getUsedVariables() {
-        return value.getUsedVariable();
+        return value.getUsedVariables();
     }
 
     @Override
