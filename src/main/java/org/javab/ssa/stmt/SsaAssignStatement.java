@@ -15,6 +15,14 @@ public class SsaAssignStatement extends SsaStatement {
         this.value = value;
     }
 
+    public SsaVariable getTarget() {
+        return target;
+    }
+
+    public SsaExpression getValue() {
+        return value;
+    }
+
     public Optional<SsaVariable> getDefinedVariable() {
         return Optional.of(target);
     }
