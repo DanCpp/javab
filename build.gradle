@@ -37,5 +37,4 @@ tasks.named('compileJava') {
     exclude '**/ast/**'
     exclude '**/codegen/**'
     exclude '**/opt/**'
-    exclude '**/ssa/**'
 }
