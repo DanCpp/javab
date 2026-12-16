@@ -112,4 +112,62 @@ public class SsaGraph {
     private String formatBlockIds(List<SsaBasicBlock> list) {
         return list.stream().map(b -> "#" + b.getId()).toList().toString();
     }
+
+    private Set<SsaBasicBlock> getLoopBody(SsaBasicBlock header, SsaBasicBlock block) {
+        Set<SsaBasicBlock> loopBody = new HashSet<>();
+        loopBody.add(header);
+
+        if (header.equals(block)) {
+            return loopBody;
+        }
+
+        Deque<SsaBasicBlock> stack = new ArrayDeque<>();
+        loopBody.add(block);
+        stack.push(block);
+
+        while (!stack.isEmpty()) {
+            SsaBasicBlock curr = stack.pop();
+            for (SsaBasicBlock pred : curr.getPredecessors()) {
+                if (loopBody.add(pred)) { // если ещё не посещали
+                    stack.push(pred);
+                }
+            }
+        }
+
+        return loopBody;
+    }
+
+    public Optional<SsaBasicBlock> findLoopExit(SsaBasicBlock header, Set<SsaBasicBlock> loopBody) {
+        for (SsaBasicBlock succ : header.getSuccessors()) {
+            if (!loopBody.contains(succ)) {
+                return Optional.of(succ);
+            }
+        }
+        return Optional.empty();
+    }
+
+
+    public Map<SsaBasicBlock, Set<SsaBasicBlock>> findLoops() {
+        List<SsaBasicBlock> rpo = getReversePostOrder();
+        Map<SsaBasicBlock, Integer> rpoIndex = new HashMap<>();
+        for (int i = 0; i < rpo.size(); i++) {
+            rpoIndex.put(rpo.get(i), i);
+        }
+
+        Map<SsaBasicBlock, Set<SsaBasicBlock>> loops = new HashMap<>();
+
+        for (SsaBasicBlock block : rpo) {
+            for (SsaBasicBlock succ : block.getSuccessors()) {
+                if (rpoIndex.get(succ) > rpoIndex.get(block)) {
+                    continue;
+                }
+
+
+                Set<SsaBasicBlock> loopBody = getLoopBody(succ, block);
+                loops.computeIfAbsent(succ, k -> new HashSet<>()).addAll(loopBody);
+            }
+        }
+
+        return loops;
+    }
 }
