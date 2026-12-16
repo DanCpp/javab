@@ -1,18 +1,19 @@
 package org.javab.ast.stmt;
-import org.javab.ast.AstNode;
+
+import java.util.Objects;
 import org.javab.ast.AstVisitor;
+import org.javab.ast.blck.AstBlock;
 import org.javab.ast.expr.AstExpression;
-import org.javab.ast.stmt.AstStatement;
 
 public class AstIfStatement extends AstStatement {
 
     private final AstExpression condition;
-    private final AstStatement thenStatement;
-    private final AstStatement elseStatement;
+    private final AstBlock thenStatement;
+    private final AstBlock elseStatement;
 
-    public AstIfStatement(AstExpression condition, AstStatement thenStatement, AstStatement elseStatement) {
-        this.condition = condition;
-        this.thenStatement = thenStatement;
+    public AstIfStatement(AstExpression condition, AstBlock thenStatement, AstBlock elseStatement) {
+        this.condition = Objects.requireNonNull(condition, "condition");
+        this.thenStatement = Objects.requireNonNull(thenStatement, "thenStatement");
         this.elseStatement = elseStatement;
     }
 
@@ -20,14 +21,15 @@ public class AstIfStatement extends AstStatement {
         return condition;
     }
 
-    public AstStatement getThenStatement() {
+    public AstBlock getThenStatement() {
         return thenStatement;
     }
 
-    public AstStatement getElseStatement() {
+    public AstBlock getElseStatement() {
         return elseStatement;
     }
 
+    @Override
     public void accept(AstVisitor visitor) {
         visitor.visit(this);
     }

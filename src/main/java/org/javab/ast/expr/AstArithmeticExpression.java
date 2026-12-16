@@ -1,5 +1,6 @@
 package org.javab.ast.expr;
 
+import java.util.Objects;
 import org.javab.ast.AstVisitor;
 
 public class AstArithmeticExpression extends AstExpression {
@@ -15,10 +16,10 @@ public class AstArithmeticExpression extends AstExpression {
     private final AstExpression right;
     private final Operator operator;
 
-    public AstArithmeticExpression(AstArithmeticExpression left, AstArithmeticExpression right, Operator op) {
-        this.left = left;
-        this.right = right;
-        this.operator = op;
+    public AstArithmeticExpression(AstExpression left, AstExpression right, Operator op) {
+        this.left = Objects.requireNonNull(left, "left");
+        this.right = Objects.requireNonNull(right, "right");
+        this.operator = Objects.requireNonNull(op, "operator");
     }
 
     public AstExpression getLeft() {

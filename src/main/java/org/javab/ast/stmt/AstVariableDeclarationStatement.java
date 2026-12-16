@@ -1,9 +1,8 @@
 package org.javab.ast.stmt;
 
-import org.javab.ast.stmt.AstStatement;
-import org.javab.ast.expr.AstExpression;
+import java.util.Objects;
 import org.javab.ast.AstVisitor;
-
+import org.javab.ast.expr.AstExpression;
 
 public class AstVariableDeclarationStatement extends AstStatement {
 
@@ -12,8 +11,8 @@ public class AstVariableDeclarationStatement extends AstStatement {
     private final AstExpression initializer;
 
     public AstVariableDeclarationStatement(String type, String name, AstExpression initializer) {
-        this.type = type;
-        this.name = name;
+        this.type = requireText(type, "type");
+        this.name = requireText(name, "name");
         this.initializer = initializer;
     }
 
@@ -34,4 +33,11 @@ public class AstVariableDeclarationStatement extends AstStatement {
         visitor.visit(this);
     }
 
+    private static String requireText(String value, String name) {
+        Objects.requireNonNull(value, name);
+        if (value.isBlank()) {
+            throw new IllegalArgumentException(name + " must not be blank");
+        }
+        return value;
+    }
 }
