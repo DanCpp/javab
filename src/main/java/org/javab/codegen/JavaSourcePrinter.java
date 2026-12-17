@@ -145,9 +145,7 @@ public class JavaSourcePrinter implements AstVisitor {
     @Override
     public void visit(AstAssignmentExpression node) {
         source.append('(');
-        node.getTarget().accept(this);
-        source.append(' ').append(node.getOperator().getToken()).append(' ');
-        node.getValue().accept(this);
+        appendAssignmentExpression(node);
         source.append(')');
     }
 
@@ -179,13 +177,7 @@ public class JavaSourcePrinter implements AstVisitor {
     @Override
     public void visit(AstUnaryExpression node) {
         source.append('(');
-        if (node.getOperator().isPrefix()) {
-            source.append(node.getOperator().getToken());
-            node.getOperand().accept(this);
-        } else {
-            node.getOperand().accept(this);
-            source.append(node.getOperator().getToken());
-        }
+        appendUnaryExpression(node);
         source.append(')');
     }
 
@@ -202,6 +194,22 @@ public class JavaSourcePrinter implements AstVisitor {
             condition.accept(this);
         }
         source.append(')');
+    }
+
+    private void appendUnaryExpression(AstUnaryExpression node) {
+        if (node.getOperator().isPrefix()) {
+            source.append(node.getOperator().getToken());
+            node.getOperand().accept(this);
+        } else {
+            node.getOperand().accept(this);
+            source.append(node.getOperator().getToken());
+        }
+    }
+
+    private void appendAssignmentExpression(AstAssignmentExpression node) {
+        node.getTarget().accept(this);
+        source.append(' ').append(node.getOperator().getToken()).append(' ');
+        node.getValue().accept(this);
     }
 
     private void appendBinaryExpression(AstBinaryExpression node) {
@@ -222,21 +230,9 @@ public class JavaSourcePrinter implements AstVisitor {
 
     private void appendStatementExpression(AstExpression expression) {
         if (expression instanceof AstAssignmentExpression assignment) {
-            assignment.getTarget().accept(this);
-            source.append(' ').append(assignment.getOperator().getToken()).append(' ');
-            assignment.getValue().accept(this);
-        } else if (expression instanceof AstBinaryExpression binary) {
-            binary.getLeft().accept(this);
-            source.append(' ').append(binary.getOperator().getToken()).append(' ');
-            binary.getRight().accept(this);
+           appendAssignmentExpression(assignment);
         } else if (expression instanceof AstUnaryExpression unary && unary.isStatementExpression()) {
-            if (unary.getOperator().isPrefix()) {
-                source.append(unary.getOperator().getToken());
-                unary.getOperand().accept(this);
-            } else {
-                unary.getOperand().accept(this);
-                source.append(unary.getOperator().getToken());
-            }
+            appendUnaryExpression(unary);
         } else {
             throw new IllegalArgumentException("Expression is not a valid Java statement expression: "
                     + expression.getClass().getName());
