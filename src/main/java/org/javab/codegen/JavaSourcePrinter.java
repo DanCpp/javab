@@ -116,9 +116,9 @@ public class JavaSourcePrinter implements AstVisitor {
 
     @Override
     public void visit(AstIfStatement node) {
-        source.append("if (");
-        node.getCondition().accept(this);
-        source.append(") ");
+        source.append("if ");
+        appendCondition(node.getCondition());
+        source.append(' ');
         node.getThenStatement().accept(this);
         if (node.getElseStatement() != null) {
             source.append(" else ");
@@ -135,9 +135,9 @@ public class JavaSourcePrinter implements AstVisitor {
 
     @Override
     public void visit(AstWhileStatement node) {
-        source.append("while (");
-        node.getCondition().accept(this);
-        source.append(") ");
+        source.append("while ");
+        appendCondition(node.getCondition());
+        source.append(' ');
         node.getBody().accept(this);
         source.append('\n');
     }
@@ -154,9 +154,7 @@ public class JavaSourcePrinter implements AstVisitor {
     @Override
     public void visit(AstBinaryExpression node) {
         source.append('(');
-        node.getLeft().accept(this);
-        source.append(' ').append(node.getOperator().getToken()).append(' ');
-        node.getRight().accept(this);
+        appendBinaryExpression(node);
         source.append(')');
     }
 
@@ -194,6 +192,22 @@ public class JavaSourcePrinter implements AstVisitor {
     @Override
     public void visit(AstVariableExpression node) {
         source.append(node.getName());
+    }
+
+    private void appendCondition(AstExpression condition) {
+        source.append('(');
+        if (condition instanceof AstBinaryExpression binary) {
+            appendBinaryExpression(binary);
+        } else {
+            condition.accept(this);
+        }
+        source.append(')');
+    }
+
+    private void appendBinaryExpression(AstBinaryExpression node) {
+        node.getLeft().accept(this);
+        source.append(' ').append(node.getOperator().getToken()).append(' ');
+        node.getRight().accept(this);
     }
 
     private void appendForInitializer(AstStatement initializer) {

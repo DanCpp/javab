@@ -86,11 +86,11 @@ class JavaSourcePrinterTest {
         assertEquals("""
                 class Loops {
                     void run(int limit) {
-                        if ((limit > 0)) {
+                        if (limit > 0) {
                         } else {
                             return;
                         }
-                        while ((limit > 1)) {
+                        while (limit > 1) {
                             limit--;
                         }
                         for (int i = 0; (i < limit); i++) {
@@ -98,6 +98,32 @@ class JavaSourcePrinterTest {
                     }
                 }
                 """, new JavaSourcePrinter().print(new AstClass("Loops", List.of(method))));
+    }
+
+    @Test
+    void testPreservesNestedConditionGrouping() {
+        AstVariableExpression flag = new AstVariableExpression("flag");
+        AstExpression either = new AstBinaryExpression(
+                flag, AstBinaryExpression.Operator.OR, new AstLiteralExpression(false));
+        AstExpression condition = new AstBinaryExpression(
+                either, AstBinaryExpression.Operator.AND, flag);
+        AstBlock empty = new AstBlock(List.of());
+        AstMethod method = new AstMethod(
+                "void", "run", List.of(new AstParameter("boolean", "flag")),
+                new AstBlock(List.of(
+                        new AstIfStatement(condition, empty, null),
+                        new AstIfStatement(flag, empty, null))));
+
+        assertEquals("""
+                class Conditions {
+                    void run(boolean flag) {
+                        if ((flag || false) && flag) {
+                        }
+                        if (flag) {
+                        }
+                    }
+                }
+                """, new JavaSourcePrinter().print(new AstClass("Conditions", List.of(method))));
     }
 
     @Test
