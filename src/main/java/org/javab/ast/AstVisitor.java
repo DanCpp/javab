@@ -4,7 +4,6 @@ import org.javab.ast.blck.AstBlock;
 import org.javab.ast.decl.AstClass;
 import org.javab.ast.decl.AstMethod;
 import org.javab.ast.decl.AstParameter;
-import org.javab.ast.expr.AstArithmeticExpression;
 import org.javab.ast.expr.AstAssignmentExpression;
 import org.javab.ast.expr.AstBinaryExpression;
 import org.javab.ast.expr.AstLiteralExpression;

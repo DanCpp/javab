@@ -6,7 +6,6 @@ import org.javab.ast.blck.AstBlock;
 import org.javab.ast.decl.AstClass;
 import org.javab.ast.decl.AstMethod;
 import org.javab.ast.decl.AstParameter;
-import org.javab.ast.expr.AstArithmeticExpression;
 import org.javab.ast.expr.AstAssignmentExpression;
 import org.javab.ast.expr.AstBinaryExpression;
 import org.javab.ast.expr.AstExpression;
@@ -144,15 +143,6 @@ public class JavaSourcePrinter implements AstVisitor {
     }
 
     @Override
-    public void visit(AstArithmeticExpression node) {
-        source.append('(');
-        node.getLeft().accept(this);
-        source.append(' ').append(arithmeticToken(node.getOperator())).append(' ');
-        node.getRight().accept(this);
-        source.append(')');
-    }
-
-    @Override
     public void visit(AstAssignmentExpression node) {
         source.append('(');
         node.getTarget().accept(this);
@@ -221,6 +211,10 @@ public class JavaSourcePrinter implements AstVisitor {
             assignment.getTarget().accept(this);
             source.append(' ').append(assignment.getOperator().getToken()).append(' ');
             assignment.getValue().accept(this);
+        } else if (expression instanceof AstBinaryExpression binary) {
+            binary.getLeft().accept(this);
+            source.append(' ').append(binary.getOperator().getToken()).append(' ');
+            binary.getRight().accept(this);
         } else if (expression instanceof AstUnaryExpression unary && unary.isStatementExpression()) {
             if (unary.getOperator().isPrefix()) {
                 source.append(unary.getOperator().getToken());
@@ -271,15 +265,5 @@ public class JavaSourcePrinter implements AstVisitor {
             }
         }
         source.append(quote);
-    }
-
-    private String arithmeticToken(AstArithmeticExpression.Operator operator) {
-        return switch (operator) {
-            case ADD -> "+";
-            case SUB -> "-";
-            case MULT -> "*";
-            case DIV -> "/";
-            case MOD -> "%";
-        };
     }
 }
