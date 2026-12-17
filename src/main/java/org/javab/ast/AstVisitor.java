@@ -31,7 +31,6 @@ public interface AstVisitor {
     void visit(AstVariableDeclarationStatement node);
     void visit(AstWhileStatement node);
 
-    void visit(AstArithmeticExpression node);
     void visit(AstAssignmentExpression node);
     void visit(AstBinaryExpression node);
     void visit(AstLiteralExpression node);
